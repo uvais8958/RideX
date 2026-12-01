@@ -1,8 +1,49 @@
-import React from 'react'
+import React, { useRef, useState } from 'react'
 import {RiArrowDownWideLine,RiTimerLine,RiDashboard3Line,RiBookletLine ,RiLogoutBoxRLine,RiMapPinLine,RiMapPin2Fill,RiBankCardLine,RiMoneyRupeeCircleLine,RiHome4Line  } from '@remixicon/react'
 import {Link} from 'react-router-dom'
+import CaptainDetails from '../components/CaptainDetails'
+import RidePopUp from '../components/RidePopUp'
+import gsap from 'gsap'
+import { useGSAP } from '@gsap/react';
+import ConfirmRidePopUp from '../components/ConfirmRidePopUp'
+
+
 
 const CaptainHome = () => {
+
+
+
+  const [ridePopUpPanel,setRidePopUpPanel]=useState(true)
+  const ridePopUpPanelRef=useRef(null)
+  const [confirmRidePopUpPanel,setConfirmRidePopUpPanel]=useState(false)
+  const confirmRidePopUpPanelRef=useRef(null)
+
+    useGSAP(function(){
+   if(ridePopUpPanel){
+     gsap.to(ridePopUpPanelRef.current,{
+      transform:'translateY(0)'
+    })
+   }else{
+     gsap.to(ridePopUpPanelRef.current,{
+      transform:'translateY(100%)'
+    })
+   }
+  },[ridePopUpPanel])
+
+
+     useGSAP(function(){
+   if(confirmRidePopUpPanel){
+     gsap.to(confirmRidePopUpPanelRef.current,{
+      transform:'translateY(0)'
+    })
+   }else{
+     gsap.to(confirmRidePopUpPanelRef.current,{
+      transform:'translateY(100%)'
+    })
+   }
+  },[confirmRidePopUpPanel])
+
+
   return (
       <div className='h-screen'>
         
@@ -19,53 +60,23 @@ const CaptainHome = () => {
        
        </div>
      
-      <div className='h-1/2'>
+      <div className='h-3/5'>
            <img className='h-full w-full object-cover' src=" https://miro.medium.com/v2/resize:fit:1400/0*gwMx05pqII5hbfmX.gif" alt="hhome_image"/>
       </div>
            
-           <div className='h-1/2 p-4'>
-
-           <div className='flex'>
-            <div >
-              <img className='h-25 w-25 object-cover rounded-full' src="https://i.pinimg.com/236x/af/26/28/af26280b0ca305be47df0b799ed1b12b.jpg" alt="" />
-              <h4>Zuber Khan</h4>
-            </div>
-            <div>
-              <h4> < RiMoneyRupeeCircleLine/>295</h4>
-              <p>Earned</p>
-            </div>
-           </div>
-
-
-           <div className='text-center'>
-            <div>
-          <div className='text-2xl font-thin'><RiTimerLine/></div>
-           <h5 className='text-lg font-medium text-gray-600'>10.5</h5>
-           <p>Hours Online</p>
-            </div>
-            <div className='text-center'>
-              
-             <div className='text-2xl font-thin'> <RiDashboard3Line /></div>
-              <h5 className='text-lg font-medium text-gray-600'>10.5</h5>
-           <p>Hours Online</p>
-            
-            </div>
-            <div className='text-center'>
-              
-             <div><RiBookletLine /></div>
-
-              <h5>10.5</h5>
-              <p>Hours Online</p>
-
-            </div>
-           </div>
-           
-                
+           <div className='h-2/5 p-6'>
              
-             
-           
+             <CaptainDetails/>
 
            </div>
+
+           <div ref={ridePopUpPanelRef}className='fixed  z-10 w-full translate-y-full bg-white bottom-0 px-3 py-6 pt-12 '>
+            <RidePopUp setRidePopUpPanel={setRidePopUpPanel}  setConfirmRidePopUpPanel={setConfirmRidePopUpPanel}/>
+        </div>
+           
+           <div ref={confirmRidePopUpPanelRef}className='fixed h-screen z-10 w-full translate-y-full bg-white bottom-0 px-3 py-6 pt-12 '>
+            <ConfirmRidePopUp setConfirmRidePopUpPanel={setConfirmRidePopUpPanel} setRidePopUpPanel={setRidePopUpPanel}/>
+        </div>
          
       </div>
   )
