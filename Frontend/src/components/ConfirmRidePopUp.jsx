@@ -1,9 +1,13 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { RiArrowDownWideLine,RiMapPin2Fill,RiMapPinLine,RiMoneyRupeeCircleLine,RiBankCardLine} from '@remixicon/react'
 import { Link } from 'react-router-dom'
 
 
 const ConfirmRidePopUp = (props) => {
+  const [otp,setOtp]=useState()
+  const  sumbmitHandler=(e)=>{
+             e.preventDefault()
+  }
   return (
   <div>
        <h5 className='p-1 text-center w-[93%] absolute top-0' onClick={()=>{
@@ -11,7 +15,7 @@ const ConfirmRidePopUp = (props) => {
         }}>< RiArrowDownWideLine /></h5>
         <h3 className='text-2xl font-semibold mb-5'>Confirm this ride to Start  </h3>
              
-         <div className='flex items-center p-3 bg-yellow-300 rounded-lg justify-between mt-4 '>
+         <div className='flex items-center p-4 border-2 border-yellow-500 rounded-lg justify-between mt-4 '>
             <div className='flex items-center  gap-3  '>
                 <img className='h-25 w-25 object-cover rounded-full' src="https://i.pinimg.com/236x/af/26/28/af26280b0ca305be47df0b799ed1b12b.jpg" alt="" />
              <h2 className='text-lg font-medium'>Zuber Khan</h2>
@@ -54,12 +58,24 @@ const ConfirmRidePopUp = (props) => {
                 </div>
                </div>
                </div>
-              <Link to="/captain-riding" className='mt-5 flex justify-center bg-green-500 w-full text-white font-semibold p-2 rounded-lg'>Confirm</Link>
+              
+              <div className='mt-6 w-full'>
+               <form onSubmit={(e)=>{
+                sumbmitHandler(e)
+               }} >
+
+                <input value={otp} onChange={(e)=>setOtp(e.target.value)} type="text" className='bg-[#eee] px-6 py-4 text-lg rounded-lg font-mono w-full mt-3' placeholder='Enter Your OTP' />
+                    
+                    
+                       <Link to="/captain-riding" className='mt-5 flex justify-center bg-green-500 w-full text-white font-semibold p-2 rounded-lg'>Confirm</Link>
 
                   <button onClick={()=>{
              props.setConfirmRidePopUpPanel(false)
                props.setRidePopUpPanel(false)
               }} className='mt-1 bg-red-600 w-full text-white  font-semibold p-2 rounded-lg'>Cancel</button>
+
+               </form>
+              </div>
               </div>
     </div>
   )
